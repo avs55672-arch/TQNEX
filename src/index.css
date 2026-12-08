@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-taqnex-navy: #183574;
+  --color-taqnex-navy-deep: #05122b;
+  --color-taqnex-navy-mid: #0b2048;
+  --color-taqnex-blue: #0e5af2;
+  --color-taqnex-blue-strong: #0b4edb;
+  --color-taqnex-blue-ice: #7cc0ff;
+  --color-taqnex-canvas: #f7f9fc;
+  --color-taqnex-ink: #0a1836;
+  --color-taqnex-slate: #334155;
+  --color-taqnex-muted: #475569;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #f7f9fc;
+    color: #0a1836;
+    overflow-x: clip;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  body {
+    overflow-x: clip;
+    line-height: 1.65;
+    letter-spacing: -0.008em;
+    color: #334155;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+}
+
+.taqnex-gradient-light {
+  background-image: linear-gradient(105deg, #183574 0%, #0e5af2 55%, #2563eb 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.taqnex-gradient-dark {
+  background-image: linear-gradient(105deg, #ffffff 0%, #e0edff 52%, #7cc0ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@property --taqnex-sb-mid {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 35%;
+}
+
+@property --taqnex-sb-top {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #183574;
+}
+
+@property --taqnex-sb-core {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #0e5af2;
+}
+
+@property --taqnex-sb-glow {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #7cc0ff;
+}
+
+@keyframes taqnexScrollbarFlow {
+  0%, 100% {
+    --taqnex-sb-mid: 22%;
+    --taqnex-sb-top: #183574;
+    --taqnex-sb-core: #0e5af2;
+    --taqnex-sb-glow: #7cc0ff;
+  }
+  50% {
+    --taqnex-sb-mid: 78%;
+    --taqnex-sb-top: #0b4edb;
+    --taqnex-sb-core: #60b2ff;
+    --taqnex-sb-glow: #183574;
+  }
+}
+
+html {
+  animation: taqnexScrollbarFlow 5s ease-in-out infinite;
+}
+
+/* Custom animated scrollbar (Chromium / Safari / Edge) */
+html::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html::-webkit-scrollbar-track,
+*::-webkit-scrollbar-track {
+  background: #e9eff8;
+  border-left: 1px solid rgba(24, 53, 116, 0.08);
+}
+
+html::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  background-image: linear-gradient(
+    180deg,
+    var(--taqnex-sb-top) 0%,
+    var(--taqnex-sb-core) var(--taqnex-sb-mid),
+    var(--taqnex-sb-glow) 100%
+  );
+  transition: border-width 0.2s ease, filter 0.2s ease;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+*::-webkit-scrollbar-thumb:hover {
+  border: 1.5px solid transparent;
+  background-image: linear-gradient(
+    180deg,
+    #0b4edb 0%,
+    #4da3ff var(--taqnex-sb-mid),
+    #183574 100%
+  );
+}
+
+html::-webkit-scrollbar-thumb:active,
+*::-webkit-scrollbar-thumb:active {
+  border: 1px solid transparent;
+  background-image: linear-gradient(180deg, #05122b 0%, #0e5af2 55%, #7cc0ff 100%);
+}
+
+html::-webkit-scrollbar-corner,
+*::-webkit-scrollbar-corner {
+  background: #e9eff8;
+}
+
+/* Firefox fallback without overriding Chrome ::-webkit-scrollbar */
+@supports (-moz-appearance: none) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #0e5af2 #e9eff8;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes subtleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+.animate-float-slow {
+  animation: subtleFloat 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+    animation: none;
+  }
+  .animate-float-slow {
+    animation: none;
+  }
+}
